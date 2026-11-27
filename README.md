@@ -163,7 +163,3 @@ This package integrates with the Click Merchant API.
 
 Shop API Prepare/Complete webhooks, card tokenization,
 Click Pass and fiscalization are not included in v0.1.0.
-
-## License
-
-MIT. See the LICENSE file.
