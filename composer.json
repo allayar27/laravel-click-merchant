@@ -3,6 +3,18 @@
     "description": "Laravel integration for CLICK Merchant API",
     "type": "library",
     "license": "MIT",
+    "homepage": "https://github.com/allayar27/laravel-click-merchant",
+    "keywords": [
+        "laravel",
+        "click",
+        "click merchant",
+        "payment",
+        "merchant api"
+    ],
+    "support": {
+        "issues": "https://github.com/allayar27/laravel-click-merchant/issues",
+        "source": "https://github.com/allayar27/laravel-click-merchant"
+    },
     "require": {
         "php": "^8.3",
         "illuminate/support": "^13.0",
