@@ -1,0 +1,15 @@
+/vendor/
+/.phpunit.cache/
+/.phpunit.result.cache
+/.phpstan/
+/.pint.cache
+
+/.idea/
+/.vscode/
+.DS_Store
+
+.env
+.env.*
+!.env.example
+
+*.log

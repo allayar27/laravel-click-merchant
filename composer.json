@@ -1,0 +1,51 @@
+{
+    "name": "nsilver/laravel-click-merchant",
+    "description": "Laravel integration for CLICK Merchant API",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "illuminate/support": "^13.0",
+        "illuminate/http": "^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^11.3",
+        "phpunit/phpunit": "^11.5.50",
+        "phpstan/phpstan": "^2.3",
+        "larastan/larastan": "^3.14",
+        "laravel/pint": "^1.32"
+    },
+    "autoload": {
+        "psr-4": {
+            "NSilver\\ClickMerchant\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "NSilver\\ClickMerchant\\ClickMerchantServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "@php vendor/bin/phpunit",
+        "test:unit": "@php vendor/bin/phpunit --testsuite=Unit",
+        "test:feature": "@php vendor/bin/phpunit --testsuite=Feature",
+
+        "analyse": "@php vendor/bin/phpstan analyse --no-progress --memory-limit=1G",
+
+        "lint": "@php vendor/bin/pint --test",
+        "format": "@php vendor/bin/pint",
+
+        "quality": [
+            "@test",
+            "@analyse",
+            "@lint"
+        ]
+    }
+}
