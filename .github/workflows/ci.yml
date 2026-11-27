@@ -1,4 +1,5 @@
-name: Package CI
+
+name: CI
 
 on:
   push:
@@ -8,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  quality:
+  tests:
     name: PHP ${{ matrix.php }}
     runs-on: ubuntu-latest
 
@@ -16,6 +17,11 @@ jobs:
       fail-fast: false
       matrix:
         php: ['8.3', '8.4']
+
+    env:
+      COMPOSER_NO_INTERACTION: 1
+      COMPOSER_MAX_PARALLEL_HTTP: 4
+      COMPOSER_CACHE_DIR: ${{ runner.temp }}/composer-cache
 
     steps:
       - name: Checkout repository
@@ -29,11 +35,38 @@ jobs:
           tools: composer:v2
           coverage: none
 
-      - name: Validate composer.json
+      - name: Validate Composer
         run: composer validate --strict
 
-      - name: Install dependencies
-        run: composer install --prefer-dist --no-interaction --no-progress
+      - name: Cache Composer downloads
+        uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}/composer-cache
+          key: composer-${{ runner.os }}-${{ hashFiles('composer.lock') }}
+          restore-keys: |
+            composer-${{ runner.os }}-
+
+      - name: Install dependencies with retry
+        shell: bash
+        run: |
+          for attempt in 1 2 3 4; do
+            echo "Composer install attempt: $attempt"
+
+            if composer install \
+              --prefer-dist \
+              --no-interaction \
+              --no-progress; then
+              echo "Dependencies installed successfully"
+              break
+            fi
+
+            if [ "$attempt" -eq 4 ]; then
+              echo "Composer install failed after 4 attempts"
+              exit 1
+            fi
+
+            sleep $((attempt * 20))
+          done
 
       - name: Run PHPUnit
         run: composer test
@@ -41,5 +74,5 @@ jobs:
       - name: Run PHPStan
         run: composer analyse
 
-      - name: Check code style
+      - name: Run Laravel Pint
         run: composer lint
