@@ -21,7 +21,7 @@ jobs:
     env:
       COMPOSER_NO_INTERACTION: 1
       COMPOSER_MAX_PARALLEL_HTTP: 4
-      COMPOSER_CACHE_DIR: ${{ runner.temp }}/composer-cache
+      COMPOSER_CACHE_DIR: /tmp/composer-cache
 
     steps:
       - name: Checkout repository
@@ -41,7 +41,7 @@ jobs:
       - name: Cache Composer downloads
         uses: actions/cache@v6
         with:
-          path: ${{ runner.temp }}/composer-cache
+          path: ${{ env.COMPOSER_CACHE_DIR }}
           key: composer-${{ runner.os }}-${{ hashFiles('composer.lock') }}
           restore-keys: |
             composer-${{ runner.os }}-
